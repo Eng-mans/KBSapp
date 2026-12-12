@@ -1,0 +1,133 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn() { return request.auth != null; }
+  function owner(userId) { return signedIn() && request.auth.token.get('email', '') == 'ji4mans13@gmail.com' && request.auth.uid == userId; }
+  function memberPath() { return /databases/$(database)/documents/workspaceAccess/$(request.auth.token.get('email', '').lower()); }
+  function member(userId) {
+   return signedIn() && exists(memberPath()) && get(memberPath()).data.ownerUid == userId && get(memberPath()).data.active == true && get(memberPath()).data.get('deleted', false) == false &&
+    (request.auth.token.get('email_verified', false) == true || get(memberPath()).data.get('userUid', '') == request.auth.uid);
+  }
+  function legacy(userId, section, write) {
+   return signedIn() && !exists(memberPath()) && request.auth.token.get('email_verified', false) == true &&
+    request.auth.token.get('workspaceOwnerUid', request.auth.token.get('materialsOwnerUid', '')) == userId &&
+    (request.auth.token.get('role', '') == 'admin' || (!write && request.auth.token.get('role', '') == 'viewer' && section in request.auth.token.get('sections', [])));
+  }
+  function granularRead(userId, section) {
+   let m=get(memberPath()).data;
+   return m.get('permissionsVersion',0)==1 ? section in m.viewPermissions || section in m.editPermissions :
+    section in m.sections || (section in ['products','machines'] && 'production' in m.sections) ||
+    (section=='quality.reports' && 'quality' in m.sections) ||
+    (section=='quality.formulas' && 'quality' in m.sections && m.get('qualityFormulaView',false)) ||
+    (section=='quality.materials' && 'quality' in m.sections && m.get('qualityMaterialLookup',false));
+  }
+  function canRead(userId, section) { return owner(userId) || (member(userId) && (get(memberPath()).data.role=='admin' || granularRead(userId,section))) || legacy(userId,section in ['products','machines'] ? 'production' : section,false); }
+  function canWrite(userId) { return owner(userId) || (member(userId) && get(memberPath()).data.role=='admin') || legacy(userId,'',true); }
+  function editSection(userId, section) { return canWrite(userId) || (member(userId) && get(memberPath()).data.get('permissionsVersion',0)==1 && section in get(memberPath()).data.editPermissions); }
+  function adminWorkspace() { return owner(request.auth.uid) ? request.auth.uid : signedIn() && exists(memberPath()) && member(get(memberPath()).data.ownerUid) && get(memberPath()).data.role == 'admin' ? get(memberPath()).data.ownerUid : ''; }
+  match /workspaceAccess/{email} {
+   allow get: if signedIn() && (request.auth.token.get('email', '').lower() == email || (adminWorkspace() != '' && (!exists(/databases/$(database)/documents/workspaceAccess/$(email)) || resource.data.ownerUid == adminWorkspace())));
+   allow list: if signedIn() && adminWorkspace() != '' && resource.data.ownerUid == adminWorkspace();
+   allow create: if signedIn() && adminWorkspace() != '' && request.resource.data.ownerUid == adminWorkspace() && validMember(email) && request.resource.data.revision == 1;
+   allow update: if signedIn() && adminWorkspace() != '' && resource.data.ownerUid == adminWorkspace() && request.resource.data.ownerUid == resource.data.ownerUid && request.resource.data.get('userUid','') == resource.data.get('userUid','') && validMember(email) && request.resource.data.revision == resource.data.revision + 1;
+   // Preserve a revoked membership so legacy claims cannot restore access.
+   allow delete: if false;
+   function validMember(email) {
+    return request.resource.data.keys().hasOnly(['email','ownerUid','userUid','name','jobTitle','role','sections','active','revision','updatedAt','workforceRole','workforceDepartments','loginMode','deleted','qualityMaterialLookup','qualityFormulaView','permissionsVersion','viewPermissions','editPermissions']) &&
+     request.resource.data.get('permissionsVersion',0) in [0,1] && (request.resource.data.get('permissionsVersion',0)!=1 || (request.resource.data.viewPermissions is list && request.resource.data.editPermissions is list && request.resource.data.viewPermissions.size()<=12 && request.resource.data.editPermissions.size()<=11 && request.resource.data.viewPermissions.hasOnly(['home','materials','formulations','experiments','projects','products','machines','labor','videos','quality.reports','quality.formulas','quality.materials']) && request.resource.data.editPermissions.hasOnly(['materials','formulations','experiments','projects','products','machines','labor','videos','quality.reports','quality.formulas','quality.materials']) && request.resource.data.viewPermissions.hasAll(request.resource.data.editPermissions))) &&
+     request.resource.data.get('qualityFormulaView',false) is bool && request.resource.data.get('qualityMaterialLookup',false) is bool && request.resource.data.get('loginMode','account') in ['account','pin'] && request.resource.data.get('deleted',false) is bool && (!request.resource.data.get('deleted',false) || request.resource.data.active == false) && request.resource.data.updatedAt == request.time && request.resource.data.email == email && email == email.lower() && email != 'ji4mans13@gmail.com' &&
+     request.resource.data.role in ['viewer', 'admin'] && request.resource.data.name is string && request.resource.data.jobTitle is string &&
+     request.resource.data.get('userUid', '') is string && request.resource.data.active is bool && request.resource.data.revision is int &&
+     request.resource.data.sections is list && request.resource.data.sections.hasOnly(['home','materials','formulations','experiments','production','quality','projects']) && request.resource.data.get('workforceRole','none') in ['none','viewer','recorder','reviewer'] && request.resource.data.get('workforceDepartments',[]) is list && request.resource.data.get('workforceDepartments',[]).hasOnly(['الديوزنا','الكسارة','العجانة','الفيلم','المادة اللاصقة','الكاوتش']);
+   }
+  }
+  function qualityLookup(userId) { return canRead(userId,'quality.materials'); }
+  match /users/{userId}/qualityLookupLimits/{actor} {
+   allow get: if signedIn() && request.auth.uid==actor && qualityLookup(userId);
+   function validLimit() { let d=request.resource.data; return d.keys().hasOnly(['actor','minute','day','minuteCount','dayCount','lastRequestId','updatedAt']) && d.actor==request.auth.uid && d.updatedAt==request.time && d.minute==int(request.time.toMillis() / 60000) && d.day==int(request.time.toMillis() / 86400000) && d.minuteCount is int && d.minuteCount>0 && d.minuteCount<=60 && d.dayCount is int && d.dayCount>0 && d.dayCount<=1000 && d.lastRequestId is string && d.lastRequestId.matches('^[a-f0-9-]{36}$') && getAfter(/databases/$(database)/documents/users/$(userId)/qualityLookupAudit/$(d.lastRequestId)).data.time==request.time; }
+   allow create: if signedIn() && request.auth.uid==actor && qualityLookup(userId) && validLimit() && request.resource.data.minuteCount==1 && request.resource.data.dayCount==1;
+   allow update: if signedIn() && request.auth.uid==actor && qualityLookup(userId) && validLimit() && request.resource.data.minuteCount==(resource.data.minute==request.resource.data.minute ? resource.data.minuteCount+1 : 1) && request.resource.data.dayCount==(resource.data.day==request.resource.data.day ? resource.data.dayCount+1 : 1);
+  }
+  match /users/{userId}/qualityLookupAudit/{eventId} {
+   allow read: if canWrite(userId);
+   allow create: if signedIn() && qualityLookup(userId) && request.resource.data.keys().hasOnly(['actor','grade','mode','category','factory','company','time']) && request.resource.data.actor==request.auth.uid && request.resource.data.time==request.time && request.resource.data.grade is string && request.resource.data.grade.size()>=2 && request.resource.data.grade.size()<=100 && request.resource.data.mode in ['exact','assist','search','select'] && request.resource.data.category is string && request.resource.data.category.size()<=100 && request.resource.data.factory is string && request.resource.data.factory.size()<=100 && request.resource.data.company is string && request.resource.data.company.size()<=100 && getAfter(/databases/$(database)/documents/users/$(userId)/qualityLookupLimits/$(request.auth.uid)).data.lastRequestId==eventId && getAfter(/databases/$(database)/documents/users/$(userId)/qualityLookupLimits/$(request.auth.uid)).data.updatedAt==request.time;
+  }
+  match /workspacePinConfig/{configId} {
+   allow get: if configId == 'kbs';
+   function validAccount(a) { return a.keys().hasOnly(['email','salt','name']) && a.email.matches('^pin-[a-f0-9]{32}@kbs-login[.]invalid$') && a.salt.matches('^[a-f0-9]{32}$') && a.name is string && a.name.size()>0 && a.name.size()<=100; }
+   function activePin(a, ownerId) { let m=getAfter(/databases/$(database)/documents/workspaceAccess/$(a.email)).data; return m.ownerUid==ownerId && m.active==true && m.get('deleted',false)==false && m.loginMode=='pin'; }
+   function pinAdmin(a) { return getAfter(/databases/$(database)/documents/workspaceAccess/$(a.email)).data.role=='admin'; }
+   function validConfig() { let d=request.resource.data; return configId=='kbs' && d.keys().hasOnly(['version','ownerUid','revision','accounts','updatedBy','updatedAt']) && d.version==1 && d.ownerUid==adminWorkspace() && d.updatedBy==request.auth.uid && d.updatedAt==request.time && d.accounts is list && d.accounts.size()==2 && validAccount(d.accounts[0]) && validAccount(d.accounts[1]) && d.accounts[0].email!=d.accounts[1].email && activePin(d.accounts[0],d.ownerUid) && activePin(d.accounts[1],d.ownerUid) && (pinAdmin(d.accounts[0]) || pinAdmin(d.accounts[1])); }
+   allow create: if signedIn() && adminWorkspace()!='' && validConfig() && request.resource.data.revision==1;
+   allow update: if signedIn() && adminWorkspace()!='' && resource.data.ownerUid==adminWorkspace() && validConfig() && request.resource.data.revision==resource.data.revision+1;
+  }
+  function laborRole(userId) { return canWrite(userId) ? 'reviewer' : member(userId) ? (get(memberPath()).data.get('permissionsVersion',0)==1 ? (editSection(userId,'labor') ? (get(memberPath()).data.get('workforceRole','reviewer')=='recorder' ? 'recorder' : 'reviewer') : canRead(userId,'labor') ? 'viewer' : 'none') : get(memberPath()).data.get('workforceRole','none')) : 'none'; }
+  function laborScope(userId) { return canWrite(userId) ? ['الديوزنا','الكسارة','العجانة','الفيلم','المادة اللاصقة','الكاوتش'] : member(userId) ? get(memberPath()).data.get('workforceDepartments',[]) : []; }
+  function laborRead(userId) { return laborRole(userId) in ['viewer','recorder','reviewer']; }
+  function laborWrite(userId) { return laborRole(userId) in ['recorder','reviewer']; }
+  match /users/{userId}/laborWorkers/{workerId} {
+   allow read: if canWrite(userId) || (laborRead(userId) && resource.data.departments.hasAny(laborScope(userId)));
+   function validWorker() { return request.resource.data.keys().hasOnly(['id','code','name','departments','job','joined','active','notes','revision','updatedBy','updatedAt']) && request.resource.data.id == workerId && workerId == 'worker-' + request.resource.data.code && request.resource.data.code.matches('^[0-9]+$') && request.resource.data.name is string && request.resource.data.name.size()>0 && request.resource.data.departments is list && request.resource.data.departments.size()>0 && request.resource.data.departments.hasOnly(laborScope(userId)) && request.resource.data.active is bool && request.resource.data.updatedBy == request.auth.uid && request.resource.data.updatedAt == request.time && request.resource.data.revision is int && request.resource.data.job is string && request.resource.data.notes is string && request.resource.data.joined is string && request.resource.data.name.size()<=200 && request.resource.data.job.size()<=200 && request.resource.data.notes.size()<=5000; }
+   allow create: if laborWrite(userId) && validWorker() && request.resource.data.revision==1;
+   allow update: if laborWrite(userId) && resource.data.departments.hasOnly(laborScope(userId)) && validWorker() && request.resource.data.code==resource.data.code && request.resource.data.revision==resource.data.revision+1;
+  }
+  match /users/{userId}/laborTickets/{ticketId} {
+   allow read: if canWrite(userId) || (laborRead(userId) && resource.data.department in laborScope(userId));
+   function validFile(f) { return f.keys().hasOnly(['name','mime','data']) && f.name is string && f.mime in ['application/pdf','image/jpeg','image/png'] && f.data is string && f.data.size()<=400000; }
+   function auditWritten() { return getAfter(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)/history/$(string(request.resource.data.revision))).data.actor==request.auth.uid && getAfter(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)/history/$(string(request.resource.data.revision))).data.time==request.time; }
+   function validTicket() { return auditWritten() && request.resource.data.revision is int && request.resource.data.keys().hasOnly(['id','workerId','workerCode','workerName','department','date','kind','category','title','description','action','reply','reviewNote','cancelReason','status','files','revision','createdBy','updatedBy','updatedAt']) && request.resource.data.id==ticketId && request.resource.data.department in laborScope(userId) && request.resource.data.department in get(/databases/$(database)/documents/users/$(userId)/laborWorkers/$(request.resource.data.workerId)).data.departments && request.resource.data.kind in ['مخالفة','إيجابي','متابعة'] && request.resource.data.status in ['مسودة','تحت المراجعة','معتمدة','ملغاة'] && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && request.resource.data.title is string && request.resource.data.title.size()>0 && request.resource.data.description is string && request.resource.data.description.size()>0 && request.resource.data.files is list && request.resource.data.files.size()<=2 && (request.resource.data.files.size()==0 || validFile(request.resource.data.files[0])) && (request.resource.data.files.size()<2 || validFile(request.resource.data.files[1])) && request.resource.data.category is string && request.resource.data.action is string && request.resource.data.reply is string && request.resource.data.reviewNote is string && request.resource.data.cancelReason is string && request.resource.data.title.size()<=300 && request.resource.data.description.size()<=10000 && request.resource.data.category.size()>0 && request.resource.data.category.size()<=100 && request.resource.data.action.size()<=5000 && request.resource.data.reply.size()<=5000 && request.resource.data.reviewNote.size()<=2000 && request.resource.data.cancelReason.size()<=2000 && request.resource.data.updatedBy==request.auth.uid && request.resource.data.updatedAt==request.time && (request.resource.data.status!='معتمدة' || request.resource.data.reviewNote.size()>0) && (request.resource.data.status!='ملغاة' || request.resource.data.cancelReason.size()>0); }
+   allow create: if laborWrite(userId) && validTicket() && request.resource.data.revision==1 && request.resource.data.createdBy==request.auth.uid && request.resource.data.status in ['مسودة','تحت المراجعة'] && request.resource.data.workerCode==get(/databases/$(database)/documents/users/$(userId)/laborWorkers/$(request.resource.data.workerId)).data.code && request.resource.data.workerName==get(/databases/$(database)/documents/users/$(userId)/laborWorkers/$(request.resource.data.workerId)).data.name && get(/databases/$(database)/documents/users/$(userId)/laborWorkers/$(request.resource.data.workerId)).data.active==true;
+   allow update: if laborWrite(userId) && validTicket() && resource.data.department in laborScope(userId) && request.resource.data.workerId==resource.data.workerId && request.resource.data.workerCode==resource.data.workerCode && request.resource.data.workerName==resource.data.workerName && request.resource.data.department==resource.data.department && request.resource.data.createdBy==resource.data.createdBy && request.resource.data.revision==resource.data.revision+1 && resource.data.status!='ملغاة' &&
+    (laborRole(userId)=='reviewer' || (resource.data.createdBy==request.auth.uid && resource.data.status in ['مسودة','تحت المراجعة'] && request.resource.data.status in ['مسودة','تحت المراجعة'])) &&
+    (request.resource.data.status!='معتمدة' || resource.data.status=='تحت المراجعة') &&
+    (resource.data.status!='معتمدة' || (request.resource.data.status=='ملغاة' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','cancelReason','revision','updatedBy','updatedAt'])));
+   match /history/{eventId} {
+    allow read: if laborRead(userId) && get(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)).data.department in laborScope(userId);
+    allow create: if laborWrite(userId) && eventId==string(request.resource.data.revision) && request.resource.data.keys().hasOnly(['revision','actor','actorName','from','to','note','time']) && request.resource.data.actor==request.auth.uid && request.resource.data.actorName is string && request.resource.data.time==request.time && getAfter(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)).data.department in laborScope(userId) && getAfter(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)).data.revision==request.resource.data.revision && getAfter(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)).data.updatedAt==request.time && getAfter(/databases/$(database)/documents/users/$(userId)/laborTickets/$(ticketId)).data.status==request.resource.data.to;
+   }
+  }
+  match /users/{userId}/projects/{recordId} {
+   allow read: if canRead(userId, 'projects');
+   allow create: if editSection(userId,'projects') && (recordId == '_state' || (request.resource.data.id == recordId && request.resource.data.status != 'مغلق'));
+   allow update: if editSection(userId,'projects') && (recordId == '_state' || (resource.data.status != 'مغلق' && request.resource.data.id == recordId && request.resource.data.code == resource.data.code && (request.resource.data.status != 'مغلق' || (request.resource.data.finalResult.size() > 0 && request.resource.data.closedBy == request.auth.uid && request.resource.data.experimentSnapshots is list))));
+  }
+  match /users/{userId}/projectFiles/{filePart} { allow read: if canRead(userId, 'projects'); allow create: if editSection(userId,'projects'); }
+  match /users/{userId}/materials/{recordId} {
+   allow read: if canRead(userId, 'materials');
+   allow create, update: if editSection(userId,'materials');
+   allow delete: if editSection(userId,'materials') && recordId != '_state';
+   allow update: if editSection(userId,'quality.materials') && ((recordId!='_state' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','company','origin','excluded','approvalStatus']) && request.resource.data.name is string && request.resource.data.name.size()>0 && request.resource.data.name.size()<=300 && request.resource.data.company is string && request.resource.data.company.size()<=300 && request.resource.data.origin is string && request.resource.data.origin.size()<=150 && request.resource.data.excluded is bool && request.resource.data.approvalStatus in ['معتمدة','غير معتمدة']) || (recordId=='_state' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision','updatedAt']) && request.resource.data.revision==resource.data.revision+1 && request.resource.data.updatedAt==request.time));
+
+  }
+  match /users/{userId}/qualityFormulaViews/{formulaId} {
+   allow read: if editSection(userId,'quality.formulas');
+   function validView() { let d=request.resource.data; return d.keys().hasOnly(['schemaVersion','formulaId','mapping','groups','sourceStructureHash','enabled','revision','updatedBy','updatedAt']) && (d.schemaVersion==1 || (d.schemaVersion==2 && d.groups is list && d.groups.size()>0 && d.groups.size()<=200)) && d.formulaId==formulaId && d.mapping is map && d.mapping.size()>0 && d.mapping.size()<=200 && d.sourceStructureHash is string && d.sourceStructureHash.matches('^[a-f0-9]{64}$') && d.enabled is bool && d.revision is int && d.updatedBy==request.auth.uid && d.updatedAt==request.time; }
+   allow create: if editSection(userId,'quality.formulas') && validView() && request.resource.data.revision==1;
+   allow update: if editSection(userId,'quality.formulas') && validView() && request.resource.data.revision==resource.data.revision+1;
+  }
+  match /users/{userId}/formulations/{recordId} {
+   allow read: if canRead(userId, 'formulations');
+   allow create, update: if editSection(userId,'formulations');
+   allow delete: if editSection(userId,'formulations') && recordId != '_state';
+  }
+  match /users/{userId}/experiments/{recordId} {
+   allow read: if canRead(userId, 'experiments');
+   allow create, update: if editSection(userId,'experiments');
+   allow delete: if editSection(userId,'experiments') && recordId != '_state';
+  }
+  match /users/{userId}/machines/{recordId} { allow read: if canRead(userId,'machines'); allow create,update: if editSection(userId,'machines'); allow delete: if editSection(userId,'machines') && recordId!='_state'; }
+  match /users/{userId}/products/{recordId} { allow read: if canRead(userId,'products'); allow create,update: if editSection(userId,'products'); allow delete: if editSection(userId,'products') && recordId!='_state'; }
+  match /users/{userId}/productionVideos/{recordId} {
+   allow read: if canRead(userId,'videos');
+   function validVideo() { let d=request.resource.data; return d.keys().hasOnly(['id','title','category','equipment','description','url','createdAt','updatedAt','cloudUpdatedAt']) && d.id==recordId && d.title is string && d.title.size()>0 && d.title.size()<=180 && d.category in ['المعدات','الخلط','التحبيب','الحقن','طرق التشغيل','السلامة','أخرى'] && d.equipment is string && d.equipment.size()<=150 && d.description is string && d.description.size()<=3000 && d.url is string && d.url.size()<=2000 && d.url.matches('^https://[^\\s]+$') && d.createdAt is string && d.updatedAt is string; }
+   allow create,update: if editSection(userId,'videos') && (recordId=='_state' || validVideo());
+   allow delete: if editSection(userId,'videos') && recordId!='_state';
+  }
+  match /users/{userId}/qualityReports/{recordId} { allow read: if canRead(userId,'quality.reports'); allow create,update: if editSection(userId,'quality.reports'); allow delete: if editSection(userId,'quality.reports') && recordId!='_state'; }
+  match /users/{userId}/productFiles/{id} { allow read: if canRead(userId,'products'); allow write: if editSection(userId,'products'); }
+  match /users/{userId}/experimentFiles/{id} { allow read: if canRead(userId,'experiments'); allow write: if editSection(userId,'experiments'); }
+  match /users/{userId}/sourceFileParts/{id} { allow read: if canRead(userId,'formulations'); allow write: if editSection(userId,'formulations'); }
+  match /users/{userId}/sourceFiles/{id} { allow read: if canRead(userId,'formulations'); allow write: if editSection(userId,'formulations'); }
+  match /{document=**} { allow read, write: if false; }
+ }
+}

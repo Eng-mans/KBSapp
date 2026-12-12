@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kbs-file-gateway",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "kbs1-3e726",
+    "FIREBASE_API_KEY": "AIzaSyDIPQQh_C5gE55kwy8Hono04WaEb6WlXZw",
+    "KBS_OWNER_UID": "1VLzk83IJSg7Lo8tdDzyAZtuSp92",
+    "KBS_OWNER_EMAIL": "ji4mans13@gmail.com",
+    "KBS_DRIVE_ROOT_ID": "1PyViAuBbu4Pee_rHlB4jyIVsDj5oA2Lt"
+  }
+}

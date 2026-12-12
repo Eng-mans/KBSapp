@@ -1,0 +1,18 @@
+{
+  "ownerUid": "1VLzk83IJSg7Lo8tdDzyAZtuSp92",
+  "capturedAt": "2026-11-02T14:48:42.432Z",
+  "archives": [
+    {
+      "collection": "experimentFiles",
+      "id": "1jl67F2viJyS782qF5ddEHfxyCv2yAA8b",
+      "sha256": "bd67b35510a222662e6310f78777920e29e7d15c88805f42c2d7b95dd03a924e",
+      "size": 970520
+    },
+    {
+      "collection": "sourceFileParts",
+      "id": "1o4DJAeJq3BcdCMhJIbPe8BPfjH1vmKbl",
+      "sha256": "5e2390a565cc81f9b9882633751963bf5197c733c430603cb062fba3f4dc68bf",
+      "size": 483428
+    }
+  ]
+}

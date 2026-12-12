@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {renderToStaticMarkup} from 'react-dom/server';
+import RecordPicker from '../src/RecordPicker';
+import MobileNavigation from '../src/MobileNavigation';
+const options=Array.from({length:3841},(_,i)=>({id:'p'+i,label:'Product '+i,code:'C'+i}));
+const picker=renderToStaticMarkup(<RecordPicker label="Products" placeholder="Choose" options={options} value="p3840" onChange={()=>{}} disabled={false}/>);
+assert.equal((picker.match(/<option/g)||[]).length,32);assert(picker.includes('Product 3840'));assert(!picker.includes('Product 1000'));
+const nav=renderToStaticMarkup(<MobileNavigation page="التجارب" allowed={['الرئيسية','الخامات','الخلطات','التجارب','الإنتاج','الجودة','الإعدادات']} onNavigate={()=>{}}/>);
+assert(nav.includes('التجارب'));assert(nav.includes('الخلطات'));assert(!nav.includes('>الإنتاج<'));assert(nav.includes('aria-current="page"'));
+const restricted=renderToStaticMarkup(<MobileNavigation page="الخامات" allowed={['الخامات','الإعدادات']} onNavigate={()=>{}}/>);assert(!restricted.includes('>التجارب<'));console.log('PASS: 3841-product picker renders only 30 matches plus selected record; current record preserved; mobile navigation places experiments/formulations in main bar, production in More, and hides forbidden sections.');

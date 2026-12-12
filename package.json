@@ -1,0 +1,34 @@
+{
+  "name": "kbs-standalone-android",
+  "version": "2.6.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/serve-node.mjs",
+    "build": "node scripts/prepare-app-version.mjs && tsc --noEmit && vite build && node scripts/build-offline.mjs && node scripts/build-quality-server.mjs",
+    "test:local": "node scripts/test-local.mjs",
+    "start": "node --env-file-if-exists=.env scripts/serve-node.mjs --production",
+    "android:bundle": "node scripts/build-gateway-android.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "firebase": "^12.0.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.468.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

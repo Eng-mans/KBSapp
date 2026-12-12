@@ -1,0 +1,7 @@
+Search and production videos — Android 2.4.0
+- Header search opens read-only record details. Queries only collections authorized for the current member. Cached subscriptions are shared; search listeners run only while the dialog contains at least two characters.
+- Arabic digits/diacritics normalize for matching; exact codes and grades rank first. Results cover raw materials/formulas only for R&D-authorized users, trials, projects, products, machines, videos and quality reports.
+- Connection control sits at far left beside search. Current account name replaces the decorative hexagon beside KBS in the desktop sidebar.
+- Production Videos stores metadata in productionVideos with independent videos view/edit rights. Media stays with its external provider. Supported embedded players: YouTube, Drive and direct video URLs. Other HTTPS sources open externally. User explicitly starts media; no automatic external requests from the catalog.
+- External videos need internet; backup and offline download retain metadata/URLs only. Admins must publish the updated Firestore rules from Settings before saving videos or assigning videos permissions. No production rules or records were changed by the developer.
+- Validation: TypeScript, search/video models, navigation and granular access tests; Firestore emulator verifies admin, view/edit isolation, revocation, safe video field shape, and previous quality restrictions. No authenticated production UI or physical Android device was available for verification.

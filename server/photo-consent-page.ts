@@ -1,0 +1,6 @@
+import {PHOTO_ORIGIN} from '../src/photo-reference';
+export function photoConsentPage(){
+ const nonce=crypto.randomUUID().replace(/-/g,'');
+ const script=`const p=new URLSearchParams(location.hash.slice(1));const result={type:'kbs-photo-consent',state:p.get('state')||'',access_token:p.get('access_token')||'',scope:p.get('scope')||'',error:p.get('error')||''};history.replaceState(null,'',location.pathname);if(window.opener&&/^[a-f0-9]{64}$/.test(result.state)){window.opener.postMessage(result,${JSON.stringify(PHOTO_ORIGIN)});window.close()}else document.getElementById('message').textContent='ارجع إلى KBS واضغط متابعة النقل لبدء موافقة جديدة.';`;
+ return new Response(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متابعة نقل صور KBS</title><p id="message">تمت العودة إلى KBS. يمكنك إغلاق هذه النافذة.</p><script nonce="${nonce}">${script}</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':`default-src 'none'; script-src 'nonce-${nonce}'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,'Cross-Origin-Opener-Policy':'unsafe-none'}});
+}
