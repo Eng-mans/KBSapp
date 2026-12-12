@@ -1,0 +1,9 @@
+import {useEffect,useState} from 'react';
+import {Formulation} from './formulations-model';
+import {factories,formulaFactory} from './factory-formulations';
+export default function FormulaPicker({formulas,value,onChange,disabled=false}:{formulas:Formulation[];value:string;onChange:(id:string)=>void;disabled?:boolean}){
+ const selected=formulas.find(f=>f.id===value);const [factory,setFactory]=useState(''),[family,setFamily]=useState('');
+ useEffect(()=>{if(selected){setFactory(formulaFactory(selected));setFamily(selected.family.trim()||'غير مصنف')}},[value,selected?.factory,selected?.family]);
+ const available=formulas.filter(f=>f.source!=='excel'&&f.status!=='مؤرشفة');const categories=[...new Set(available.filter(f=>formulaFactory(f)===factory).map(f=>f.family.trim()||'غير مصنف'))].sort();const rows=available.filter(f=>formulaFactory(f)===factory&&(f.family.trim()||'غير مصنف')===family);
+ return <div className="formulaPicker"><select aria-label="اختيار مصنع الخلطة" disabled={disabled} value={factory} onChange={e=>{setFactory(e.target.value);setFamily('')}}><option value="">١ · اختر المصنع</option>{factories.map(f=><option key={f}>{f}</option>)}</select><select aria-label="اختيار تصنيف الخلطة" disabled={disabled||!factory} value={family} onChange={e=>setFamily(e.target.value)}><option value="">٢ · اختر التصنيف</option>{categories.map(c=><option key={c}>{c}</option>)}</select><select aria-label="اختيار الخلطة" disabled={disabled||!family} value={rows.some(f=>f.id===value)?value:''} onChange={e=>{if(e.target.value)onChange(e.target.value)}}><option value="">٣ · اختر الخلطة</option>{rows.map(f=><option key={f.id} value={f.id}>{f.code} · {f.name} · {f.version}</option>)}</select>{value&&<small>المرتبطة حاليًا: {selected?`${formulaFactory(selected)} · ${selected.name} · ${selected.status}`:'نسخة محفوظة / خلطة غير متاحة'} <button type="button" disabled={disabled} onClick={()=>onChange('')}>إلغاء الربط</button></small>}</div>
+}

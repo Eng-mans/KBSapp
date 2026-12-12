@@ -1,0 +1,1266 @@
+[
+  {
+    "id": "excel-01",
+    "code": "XLS-01",
+    "name": "خلطه ابيض",
+    "family": "PVC",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطه ابيض",
+    "sourceRow": 1,
+    "lines": [
+      {
+        "id": "x-1-5",
+        "code": "RPV100002",
+        "name": "PVC Resin K57",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "Polyvinyl Chloride",
+        "supplier": "INEOS  /Westlake 2070",
+        "grade": "1- INOVY PVC S5745 \n2- Westlake 2070",
+        "materialId": "",
+        "candidateIds": [
+          "source-46",
+          "source-48"
+        ],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-1-6",
+        "code": "RFI100002",
+        "name": "CaCO₃ (5 micron)",
+        "quantity": 10,
+        "quantityText": "10",
+        "scientificName": "Calcium Carbonate",
+        "supplier": "El Kwetiya",
+        "grade": "F",
+        "materialId": "source-148",
+        "candidateIds": [
+          "source-148"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-1-7",
+        "code": "RST100002",
+        "name": "Tin Stabilizer",
+        "quantity": 2.75,
+        "quantityText": "2.75",
+        "scientificName": "Organotin compound",
+        "supplier": "Shital\n\n  S V plastochem Pvt",
+        "grade": "888\n\nSTS 1022",
+        "materialId": "",
+        "candidateIds": [
+          "source-166",
+          "source-167"
+        ],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-1-8",
+        "code": "RLU100001",
+        "name": "Soya Oil",
+        "quantity": 1.25,
+        "quantityText": "1.25",
+        "scientificName": "Epoxidized Soybean Oil ESO",
+        "supplier": "PRINCZ IPASA",
+        "grade": "PRINPLAS 7000",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-1-9",
+        "code": "RCO100001",
+        "name": "TiO₂",
+        "quantity": 4,
+        "quantityText": "4",
+        "scientificName": "Titanium Dioxide",
+        "supplier": "Tinox",
+        "grade": "CR-1120",
+        "materialId": "source-187",
+        "candidateIds": [
+          "source-187"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-1-10",
+        "code": "RLU100004",
+        "name": "Calcium Stearate",
+        "quantity": 0.5,
+        "quantityText": "0.5",
+        "scientificName": "Calcium Octadecanoate",
+        "supplier": "Akdeniz",
+        "grade": "CA-3",
+        "materialId": "source-222",
+        "candidateIds": [
+          "source-222"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-1-11",
+        "code": "RLU100006",
+        "name": "O-PE Wax",
+        "quantity": 0.1,
+        "quantityText": "0.1",
+        "scientificName": "Oxidized Polyethylene Wax",
+        "supplier": "Honeywell",
+        "grade": "629 A - 316",
+        "materialId": "source-217",
+        "candidateIds": [
+          "source-217"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-1-12",
+        "code": "RLU100005",
+        "name": "N-PE Wax",
+        "quantity": 0.3,
+        "quantityText": "0.3",
+        "scientificName": "Non-oxidized Polyethylene Wax",
+        "supplier": "optichem",
+        "grade": "MSA-500",
+        "materialId": "source-233",
+        "candidateIds": [
+          "source-233"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-1-13",
+        "code": "RMO100005",
+        "name": "1- L-PA\n2- N -PA",
+        "quantity": null,
+        "quantityText": "1\n0.8",
+        "scientificName": "Acrylic Processing Aid",
+        "supplier": "Dow Add\nZibo Huaxing",
+        "grade": "K 175\nZB 401 A",
+        "materialId": "",
+        "candidateIds": [
+          "source-200",
+          "source-205"
+        ],
+        "notes": "الكمية تحتاج تحديدًا: 1\n0.8 · اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-1-14",
+        "code": "RST100005",
+        "name": "Antioxidant",
+        "quantity": 0.14,
+        "quantityText": "0.14",
+        "scientificName": "Phenolic compound",
+        "supplier": "1- Songwong\n2- O-Basf",
+        "grade": "Songnox 1076 cp\nirganox 1076",
+        "materialId": "",
+        "candidateIds": [
+          "source-178",
+          "source-179"
+        ],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-1-15",
+        "code": "RCO100056",
+        "name": "Optical Brightener",
+        "quantity": 0.02,
+        "quantityText": "0.02",
+        "scientificName": "Stilbene derivative",
+        "supplier": "mega white",
+        "grade": "VP-1E",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-1-16",
+        "code": "RCO100057",
+        "name": "Ultramarine",
+        "quantity": 0.007,
+        "quantityText": "0.007",
+        "scientificName": "Sodium Aluminosilicate pigment",
+        "supplier": "Chinese suppliers",
+        "grade": "Ultra-marine blue 463",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-02",
+    "code": "XLS-02",
+    "name": "خلطه ضغط رمادي",
+    "family": "PVC",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطه ضغط رمادي",
+    "sourceRow": 2,
+    "lines": [
+      {
+        "id": "x-2-6",
+        "code": "RPV100002",
+        "name": "PVC Resin K57",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "Polyvinyl Chloride",
+        "supplier": "INEOS",
+        "grade": "1- INOVY PVC S5745 \n2- Westlake 270",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-2-7",
+        "code": "RST100002",
+        "name": "Tin Stabilizer",
+        "quantity": 1.8,
+        "quantityText": "1.8",
+        "scientificName": "Organotin compound",
+        "supplier": "Shital",
+        "grade": "888",
+        "materialId": "source-166",
+        "candidateIds": [
+          "source-166"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-2-8",
+        "code": "RLU100004",
+        "name": "Calcium Stearate",
+        "quantity": 0.6,
+        "quantityText": "0.6",
+        "scientificName": "Calcium Octadecanoate",
+        "supplier": "Akdeniz",
+        "grade": "CA-3",
+        "materialId": "source-222",
+        "candidateIds": [
+          "source-222"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-2-9",
+        "code": "RLU100006",
+        "name": "O-PE Wax",
+        "quantity": 0.25,
+        "quantityText": "0.25",
+        "scientificName": "Oxidized Polyethylene Wax",
+        "supplier": "Honeywell",
+        "grade": "629 A - 316",
+        "materialId": "source-217",
+        "candidateIds": [
+          "source-217"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-2-10",
+        "code": "RLU100005",
+        "name": "N-PE Wax",
+        "quantity": 0.15,
+        "quantityText": "0.15",
+        "scientificName": "Non-oxidized Polyethylene Wax",
+        "supplier": "optichem",
+        "grade": "MSA-500",
+        "materialId": "source-233",
+        "candidateIds": [
+          "source-233"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-2-11",
+        "code": "RMO100004",
+        "name": "N-PA",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "Acrylic Processing Aid",
+        "supplier": "Zibo Huaxing",
+        "grade": "ZB 401 A",
+        "materialId": "source-205",
+        "candidateIds": [
+          "source-205"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-2-12",
+        "code": "RMO100001",
+        "name": "impact modifier",
+        "quantity": 3,
+        "quantityText": "3",
+        "scientificName": "cpe (clorinated poly ethylene",
+        "supplier": "kaneka",
+        "grade": "B660",
+        "materialId": "source-189",
+        "candidateIds": [
+          "source-189"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-2-13",
+        "code": "RCO100003",
+        "name": "gray pigment",
+        "quantity": 0.8,
+        "quantityText": "0.8",
+        "scientificName": "TIO + Metallic Oxides",
+        "supplier": "voxco",
+        "grade": "VO-260",
+        "materialId": "source-264",
+        "candidateIds": [
+          "source-264"
+        ],
+        "notes": ""
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-03",
+    "code": "XLS-03",
+    "name": "خلطة ضغط أسود",
+    "family": "PVC",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطة ضغط أسود",
+    "sourceRow": 3,
+    "lines": [
+      {
+        "id": "x-3-6",
+        "code": "RPV100002",
+        "name": "PVC Resin K57",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "Polyvinyl Chloride",
+        "supplier": "INEOS",
+        "grade": "1- INOVY PVC S5745 \n2- Westlake 270",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-3-7",
+        "code": "RST100002",
+        "name": "Tin Stabilizer",
+        "quantity": 1.8,
+        "quantityText": "1.8",
+        "scientificName": "Organotin compound",
+        "supplier": "Shital",
+        "grade": "888",
+        "materialId": "source-166",
+        "candidateIds": [
+          "source-166"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-3-8",
+        "code": "RLU100004",
+        "name": "Calcium Stearate",
+        "quantity": 0.6,
+        "quantityText": "0.6",
+        "scientificName": "Calcium Octadecanoate",
+        "supplier": "Akdeniz",
+        "grade": "CA-3",
+        "materialId": "source-222",
+        "candidateIds": [
+          "source-222"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-3-9",
+        "code": "RLU100006",
+        "name": "O-PE Wax",
+        "quantity": 0.25,
+        "quantityText": "0.25",
+        "scientificName": "Oxidized Polyethylene Wax",
+        "supplier": "Honeywell",
+        "grade": "629 A - 316",
+        "materialId": "source-217",
+        "candidateIds": [
+          "source-217"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-3-10",
+        "code": "RLU100005",
+        "name": "N-PE Wax",
+        "quantity": 0.15,
+        "quantityText": "0.15",
+        "scientificName": "Non-oxidized Polyethylene Wax",
+        "supplier": "optichem",
+        "grade": "MSA-500",
+        "materialId": "source-233",
+        "candidateIds": [
+          "source-233"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-3-11",
+        "code": "RMO100004",
+        "name": "N-PA",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "Acrylic Processing Aid",
+        "supplier": "Zibo Huaxing",
+        "grade": "ZB 401 A",
+        "materialId": "source-205",
+        "candidateIds": [
+          "source-205"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-3-12",
+        "code": "RMO100001",
+        "name": "impact modifier",
+        "quantity": 3,
+        "quantityText": "3",
+        "scientificName": "cpe (clorinated poly ethylene",
+        "supplier": "kaneka",
+        "grade": "B660",
+        "materialId": "source-189",
+        "candidateIds": [
+          "source-189"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-3-13",
+        "code": "RLU100003",
+        "name": "carbon black",
+        "quantity": 5,
+        "quantityText": "5",
+        "scientificName": "carbon",
+        "supplier": "Birla Alex Carbon Black",
+        "grade": "N330 - N550",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-04",
+    "code": "XLS-04",
+    "name": "خلطه حبيبات طري",
+    "family": "PVC",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطه حبيبات طري",
+    "sourceRow": 4,
+    "lines": [
+      {
+        "id": "x-4-4",
+        "code": "RPV100003",
+        "name": "PVC Resin K70",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "Polyvinyl Chloride",
+        "supplier": "Oxyvinyl",
+        "grade": "240F",
+        "materialId": "source-62",
+        "candidateIds": [
+          "source-62"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-4-5",
+        "code": "RFI100002",
+        "name": "CaCO₃ (5 micron)",
+        "quantity": 5,
+        "quantityText": "5",
+        "scientificName": "Calcium Carbonate",
+        "supplier": "El Kwetiya",
+        "grade": "F",
+        "materialId": "source-148",
+        "candidateIds": [
+          "source-148"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-4-6",
+        "code": "RST100002",
+        "name": "Tin Stabilizer",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "Organotin compound",
+        "supplier": "Shital",
+        "grade": "888",
+        "materialId": "source-166",
+        "candidateIds": [
+          "source-166"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-4-7",
+        "code": "RLU100002",
+        "name": "DOP Oil",
+        "quantity": 75,
+        "quantityText": "75",
+        "scientificName": "Dioctyl Phhthalate",
+        "supplier": "UPC Chemicals",
+        "grade": "C24H38O4",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-4-8",
+        "code": "RCO100001",
+        "name": "TiO₂",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "Titanium Dioxide",
+        "supplier": "Tinox",
+        "grade": "CR-1120",
+        "materialId": "source-187",
+        "candidateIds": [
+          "source-187"
+        ],
+        "notes": ""
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-05",
+    "code": "XLS-05",
+    "name": "خلطه كاوتش جوانات",
+    "family": "Rubber",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطه كاوتش جوانات",
+    "sourceRow": 5,
+    "lines": [
+      {
+        "id": "x-5-4",
+        "code": "RRU100001",
+        "name": "NR",
+        "quantity": 15,
+        "quantityText": "15",
+        "scientificName": "Natural Rubber",
+        "supplier": "any",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-5-5",
+        "code": "RFI100002",
+        "name": "CaCO₃",
+        "quantity": 20,
+        "quantityText": "20",
+        "scientificName": "Calcium Carbonate",
+        "supplier": "EGKT",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-5-6",
+        "code": "RLU100003",
+        "name": "Parraffin Oil",
+        "quantity": null,
+        "quantityText": "2025-03-04T00:00:00",
+        "scientificName": "Hydrocarbon Oil",
+        "supplier": "raj petro",
+        "grade": "rajol wp-70",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "الكمية مخزنة كتاريخ في الإكسيل؛ يلزم مراجعتها مع المصدر."
+      },
+      {
+        "id": "x-5-7",
+        "code": "RLU100003",
+        "name": "carbon black",
+        "quantity": 5,
+        "quantityText": "5",
+        "scientificName": "carbon",
+        "supplier": "Birla Alex Carbon Black",
+        "grade": "N330 - N550",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-5-8",
+        "code": "RRU100008",
+        "name": "sulfur",
+        "quantity": null,
+        "quantityText": "0.3-0.5",
+        "scientificName": "Elemental Sulfur",
+        "supplier": "kafr elzayat",
+        "grade": "kz 98 %",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "الكمية تحتاج تحديدًا: 0.3-0.5 · اختيار سجل الخامة بالشركة والجريد مطلوب",
+        "minimum": 0.3,
+        "maximum": 0.5
+      },
+      {
+        "id": "x-5-9",
+        "code": "RRU100005",
+        "name": "white accelerator",
+        "quantity": 0.035,
+        "quantityText": "0.035",
+        "scientificName": "Thiuram or sulfenamide type",
+        "supplier": "RheinChemie",
+        "grade": "TMTD-70",
+        "materialId": "source-363",
+        "candidateIds": [
+          "source-363"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-5-10",
+        "code": "RRU100007",
+        "name": "yellow accelerator",
+        "quantity": null,
+        "quantityText": ".035 -0.75",
+        "scientificName": "MPT or CBS",
+        "supplier": "meyors-rbb",
+        "grade": "MPT",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "الكمية تحتاج تحديدًا: .035 -0.75 · اختيار سجل الخامة بالشركة والجريد مطلوب",
+        "minimum": 0.035,
+        "maximum": 0.75
+      },
+      {
+        "id": "x-5-11",
+        "code": "RRU100010",
+        "name": "zno",
+        "quantity": 0.9,
+        "quantityText": "0.9",
+        "scientificName": "Zinc Oxide",
+        "supplier": "pan continental chemical",
+        "grade": "CS30",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-5-12",
+        "code": "RST100005",
+        "name": "Antioxidant",
+        "quantity": 0.25,
+        "quantityText": "0.25",
+        "scientificName": "Phenolic compound",
+        "supplier": "Meyors",
+        "grade": "TMQ -g",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-5-13",
+        "code": "RLU100007",
+        "name": "stearic acid",
+        "quantity": 0.35,
+        "quantityText": "0.35",
+        "scientificName": "octa-decanoic acid",
+        "supplier": "Pt.Dua Kuda",
+        "grade": "1842",
+        "materialId": "source-239",
+        "candidateIds": [
+          "source-239"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-5-14",
+        "code": "RLU100003",
+        "name": "paraffin wax",
+        "quantity": 0.5,
+        "quantityText": "0.5",
+        "scientificName": "Hydrocarbon wax",
+        "supplier": "any",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-5-15",
+        "code": "RRU100013",
+        "name": "recycled rubber",
+        "quantity": null,
+        "quantityText": "0-10",
+        "scientificName": "rubber scrap",
+        "supplier": "any",
+        "grade": "none",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "الكمية تحتاج تحديدًا: 0-10 · اختيار سجل الخامة بالشركة والجريد مطلوب",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-06",
+    "code": "XLS-06",
+    "name": "خلطة EPDM",
+    "family": "EPDM",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطة EPDM",
+    "sourceRow": 6,
+    "lines": [
+      {
+        "id": "x-6-4",
+        "code": "RRU100001",
+        "name": "EPDM",
+        "quantity": 20,
+        "quantityText": "20",
+        "scientificName": "Ethylene Propylene Diene Monomer Rubber",
+        "supplier": "Sumitomo",
+        "grade": "Grade Sumitomo 150",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-6-5",
+        "code": "RFI100002",
+        "name": "CaCO₃",
+        "quantity": 1,
+        "quantityText": "1",
+        "scientificName": "Calcium Carbonate",
+        "supplier": "EGKT",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-6-6",
+        "code": "RLU100003",
+        "name": "Parraffin Oil",
+        "quantity": null,
+        "quantityText": "1900-01-02T00:00:00",
+        "scientificName": "Hydrocarbon Oil",
+        "supplier": "raj petro",
+        "grade": "rajol wp-70",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "الكمية مخزنة كتاريخ في الإكسيل؛ يلزم مراجعتها مع المصدر."
+      },
+      {
+        "id": "x-6-7",
+        "code": "RLU100003",
+        "name": "carbon black",
+        "quantity": 7.5,
+        "quantityText": "7.5",
+        "scientificName": "carbon",
+        "supplier": "Birla Alex Carbon Black",
+        "grade": "N330 - N550",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-6-8",
+        "code": "RRU100010",
+        "name": "zno",
+        "quantity": 0.9,
+        "quantityText": "0.9",
+        "scientificName": "Zinc Oxide",
+        "supplier": "pan continental chemical",
+        "grade": "CS30",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-6-9",
+        "code": "RST100005",
+        "name": "Antioxidant",
+        "quantity": 0.25,
+        "quantityText": "0.25",
+        "scientificName": "Phenolic compound",
+        "supplier": "Meyors",
+        "grade": "TMQ -g",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-6-10",
+        "code": "RLU100007",
+        "name": "stearic acid",
+        "quantity": 0.35,
+        "quantityText": "0.35",
+        "scientificName": "octa-decanoic acid",
+        "supplier": "Pt.Dua Kuda",
+        "grade": "1842",
+        "materialId": "source-239",
+        "candidateIds": [
+          "source-239"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-6-11",
+        "code": "RLU100003",
+        "name": "paraffin wax",
+        "quantity": 0.5,
+        "quantityText": "0.5",
+        "scientificName": "Hydrocarbon wax",
+        "supplier": "any",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-6-12",
+        "code": "",
+        "name": "peroxide",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "di(tert-butylperoxyisopropyl)benzene",
+        "supplier": "akzonobel",
+        "grade": "perkadox 14s-fl",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-07",
+    "code": "XLS-07",
+    "name": "خلطة PPH",
+    "family": "PPH",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطة PPH",
+    "sourceRow": 7,
+    "lines": [
+      {
+        "id": "x-7-4",
+        "code": "RPR100005",
+        "name": "PPB High Melt",
+        "quantity": 50,
+        "quantityText": "50",
+        "scientificName": "Polypropylene Block Copolymer",
+        "supplier": "Borouge",
+        "grade": "RA-150",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-7-5",
+        "code": "RPR100011",
+        "name": "PPB 60% CaCO3N",
+        "quantity": 75,
+        "quantityText": "75",
+        "scientificName": "60%Calcium Carbonate",
+        "supplier": "Polylink",
+        "grade": "PP-05060-CT",
+        "materialId": "source-103",
+        "candidateIds": [
+          "source-103"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-7-6",
+        "code": "RCO100008",
+        "name": "Gray 7042 MB",
+        "quantity": 3.2,
+        "quantityText": "3.2",
+        "scientificName": "Polypropylene Masterbatch Pigment",
+        "supplier": "Perfecto",
+        "grade": "R00106",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-7-7",
+        "code": "RCO100013",
+        "name": "UV MB",
+        "quantity": 1.2,
+        "quantityText": "1.2",
+        "scientificName": "Polypropylene UV Stabilizer Masterbatch",
+        "supplier": "M.G. Polyblends",
+        "grade": "UV-04",
+        "materialId": "source-318",
+        "candidateIds": [
+          "source-318"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-7-8",
+        "code": "RPR100006",
+        "name": "PPB 60% BaSO4 N",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "60% Barium Sulfate",
+        "supplier": "Polylink",
+        "grade": "PP-05160-BA",
+        "materialId": "source-95",
+        "candidateIds": [
+          "source-95"
+        ],
+        "notes": ""
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-08",
+    "code": "XLS-08",
+    "name": "خلطة PPR",
+    "family": "PPR",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطة PPR",
+    "sourceRow": 8,
+    "lines": [
+      {
+        "id": "x-8-4",
+        "code": "RPR100008",
+        "name": "PPR 15% GF",
+        "quantity": 25,
+        "quantityText": "25",
+        "scientificName": "Polypropylene Random Copolymer",
+        "supplier": "Borouge",
+        "grade": "RA150E",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-8-5",
+        "code": "RPR100011",
+        "name": "Polypropylene Scrap",
+        "quantity": 6.5,
+        "quantityText": "6.5",
+        "scientificName": "Polypropylene Scrap",
+        "supplier": "any",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-8-6",
+        "code": "RCO100011",
+        "name": "PPR Green Master Batch",
+        "quantity": 0.5,
+        "quantityText": "0.5",
+        "scientificName": "Polypropylene Green Masterbatch Pigment",
+        "supplier": "Elmostafa",
+        "grade": "G181",
+        "materialId": "source-270",
+        "candidateIds": [
+          "source-270"
+        ],
+        "notes": ""
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-09",
+    "code": "XLS-09",
+    "name": "خلطه الماده اللاصقه",
+    "family": "Adhesive",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "خلطه الماده اللاصقه",
+    "sourceRow": 9,
+    "lines": [
+      {
+        "id": "x-9-4",
+        "code": "RPV100004",
+        "name": "E-PVC",
+        "quantity": 25,
+        "quantityText": "25",
+        "scientificName": "Polyvinyl Chloride (Emulsion)",
+        "supplier": "inovyn",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-9-5",
+        "code": "RSO100001",
+        "name": "MEK",
+        "quantity": 40,
+        "quantityText": "40",
+        "scientificName": "Methyl Ethyl Ketone (Butanone)",
+        "supplier": "any",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-9-6",
+        "code": "RSO100002",
+        "name": "Cyclohexanone",
+        "quantity": 115,
+        "quantityText": "115",
+        "scientificName": "Cyclohexanone",
+        "supplier": "europe",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-9-7",
+        "code": "RSO100003",
+        "name": "THF",
+        "quantity": 40,
+        "quantityText": "40",
+        "scientificName": "Tetrahydrofuran",
+        "supplier": "china",
+        "grade": "any",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-9-8",
+        "code": "RFI100005",
+        "name": "Kaolin",
+        "quantity": 12.5,
+        "quantityText": "12.5",
+        "scientificName": "Kaolinite",
+        "supplier": "CMP",
+        "grade": "CMP 80",
+        "materialId": "source-341",
+        "candidateIds": [
+          "source-341"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-9-9",
+        "code": "RFI100005",
+        "name": "Fumed silica",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "Silicon Dioxide",
+        "supplier": "Aerosil",
+        "grade": "E551",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-9-10",
+        "code": "RCO100025",
+        "name": "Liq white color",
+        "quantity": 2,
+        "quantityText": "2",
+        "scientificName": "Liq white color",
+        "supplier": "Voxco",
+        "grade": "VO-1910",
+        "materialId": "source-345",
+        "candidateIds": [
+          "source-345"
+        ],
+        "notes": ""
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-10",
+    "code": "XLS-10",
+    "name": "جوانات TPE",
+    "family": "TPE",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "جوانات TPE",
+    "sourceRow": 10,
+    "lines": [
+      {
+        "id": "x-10-4",
+        "code": "RPE100003",
+        "name": "HDPE Fittings",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "High Density Polyethylene",
+        "supplier": "Sidpic",
+        "grade": "HD6070UA/EA",
+        "materialId": "source-121",
+        "candidateIds": [
+          "source-121"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-10-5",
+        "code": "RCO100019",
+        "name": "Yellow MB PE",
+        "quantity": 1,
+        "quantityText": "1",
+        "scientificName": "Polypropylene Scrap",
+        "supplier": "El Sewedy",
+        "grade": "S200101",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-10-6",
+        "code": "RTP100001",
+        "name": "TPE(shore A 60)",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "Thermoplastic Elastomer",
+        "supplier": "Ravago",
+        "grade": "SO-141-40A-T2900",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-11",
+    "code": "XLS-11",
+    "name": "عبوات ماده لاصقة",
+    "family": "PE",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "عبوات ماده لاصقة",
+    "sourceRow": 11,
+    "lines": [
+      {
+        "id": "x-11-4",
+        "code": "RPE100013",
+        "name": "HDPE Blow",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "High Density Polyethylene",
+        "supplier": "Sidpec",
+        "grade": "HD5502",
+        "materialId": "source-111",
+        "candidateIds": [
+          "source-111"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "x-11-5",
+        "code": "RCO100017",
+        "name": "White MB",
+        "quantity": 0.6,
+        "quantityText": "0.6",
+        "scientificName": "Polyethylene Masterbatch Pigment",
+        "supplier": "Alitalya(ITC)",
+        "grade": "A118",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  },
+  {
+    "id": "excel-12",
+    "code": "XLS-12",
+    "name": "عمود فرشه الماده اللاصقة",
+    "family": "PE",
+    "version": "Excel",
+    "unit": "kg",
+    "status": "مراجعة",
+    "source": "excel",
+    "sourceRef": "عمود فرشه الماده اللاصقة",
+    "sourceRow": 12,
+    "lines": [
+      {
+        "id": "x-12-4",
+        "code": "RPE100001",
+        "name": "HDPE 63",
+        "quantity": 100,
+        "quantityText": "100",
+        "scientificName": "High Density Polyethylene",
+        "supplier": "Ethydco",
+        "grade": "Em-5204",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      },
+      {
+        "id": "x-12-5",
+        "code": "RCO100017",
+        "name": "White MB",
+        "quantity": 0.6,
+        "quantityText": "0.6",
+        "scientificName": "Polyethylene Masterbatch Pigment",
+        "supplier": "Alitalya(ITC)",
+        "grade": "A118",
+        "materialId": "",
+        "candidateIds": [],
+        "notes": "اختيار سجل الخامة بالشركة والجريد مطلوب"
+      }
+    ],
+    "notes": "الكود XLS معرّف داخلي للعرض؛ لا يوجد كود خلطة في الإكسيل.",
+    "processing": ""
+  }
+]

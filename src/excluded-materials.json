@@ -1,0 +1,177 @@
+[
+  {
+    "code": "RPE100011",
+    "company": "Sabic",
+    "grade": "P6006AO",
+    "sourceRow": 16,
+    "reason": "تم ايقاف التصنيع لدى شركة سابك 2026"
+  },
+  {
+    "code": "RPE100011",
+    "company": "LyondellBasell",
+    "grade": "CRP100 Orange",
+    "sourceRow": 18,
+    "reason": "تم ايقاف التصنيع لدى شركة بازل 2026"
+  },
+  {
+    "code": "RPV100007",
+    "company": "Wacker",
+    "grade": "Vinnol 11/59",
+    "sourceRow": 64,
+    "reason": "تم ايقاف الاستخدام مؤقتا يناير 2026"
+  },
+  {
+    "code": "RPR100001",
+    "company": "Borouge",
+    "grade": "RA-140E",
+    "sourceRow": 74,
+    "reason": "تم تغيير الـ Grade من قِبل الشركة والبديل RA-150-E"
+  },
+  {
+    "code": "RPR100007",
+    "company": "INNOPOL",
+    "grade": "CS4-8000 SL BU",
+    "sourceRow": 77,
+    "reason": "تم ايقاف الاستخدام 2024"
+  },
+  {
+    "code": "RPR100011",
+    "company": "Ravago",
+    "grade": "Scolefin AG1023C + Scolefin-56c20)",
+    "sourceRow": 101,
+    "reason": "تم ايقاف الاستخدام مؤقتا بتاريخ 1/1/2026"
+  },
+  {
+    "code": "RPR100011",
+    "company": "Alqadi",
+    "grade": "PPB 60% CaCO3",
+    "sourceRow": 102,
+    "reason": "تم إيقاف الاستخدام وفق قائمة الخامات 2026"
+  },
+  {
+    "code": "RPR100011",
+    "company": "Polylink",
+    "grade": "PP-05060-CT / PP-11060-CT",
+    "sourceRow": 103,
+    "reason": "تم إيقاف الاستخدام وفق قائمة الخامات 2026"
+  },
+  {
+    "code": "RPR100011",
+    "company": "Natpet",
+    "grade": "PPCM60-Nat",
+    "sourceRow": 104,
+    "reason": "تم إيقاف الاستخدام وفق قائمة الخامات 2026"
+  },
+  {
+    "code": "RPR100011",
+    "company": "Invest",
+    "grade": "PPC 4060",
+    "sourceRow": 105,
+    "reason": "تم إيقاف الاستخدام وفق قائمة الخامات 2026"
+  },
+  {
+    "code": "RFI100001",
+    "company": "Alpha Stone",
+    "grade": "AOS052T",
+    "sourceRow": 141,
+    "reason": "تم الايقاف بتاريخ 18/3/2026"
+  },
+  {
+    "code": "RST100002",
+    "company": "Nantog",
+    "grade": "OTM 17D",
+    "sourceRow": 169,
+    "reason": "تم اغلاق الشركة"
+  },
+  {
+    "code": "RCO100007",
+    "company": "perfecto",
+    "grade": "PMGY000133",
+    "sourceRow": 286,
+    "reason": "تم الغاء الاعتماد بتاريخ 21/9/2026 لاختلاف درجة اللون بامر تجارب 251/2026 · تم تغيير ال Grade من PMGY000050 الى  PMGY000133 بأمر تجارب 2026-328 بتاريخ 9/4/2026"
+  },
+  {
+    "code": "RCO100018",
+    "company": "Perfecto",
+    "grade": "PMYL000024",
+    "sourceRow": 299,
+    "reason": "تم ايقاف الاستخدام بتاريخ 14/9/2026 لحدوث مشاكل في التشغيل"
+  },
+  {
+    "code": "RCO100013",
+    "company": "M.G. Polyblends",
+    "grade": "UV-04",
+    "sourceRow": 318,
+    "reason": "جاري تعديل المواصفة الفنيه للصنف مع المورد"
+  },
+  {
+    "code": "RMO100011",
+    "company": "M.G. Polyblends",
+    "grade": "AR-01",
+    "sourceRow": 321,
+    "reason": "تم ايقاف الاستخدام لعدم وجود طلبيات"
+  },
+  {
+    "code": "RMO100010",
+    "company": "Lithos",
+    "grade": "LithoBatch 13650HD",
+    "sourceRow": 324,
+    "reason": "تم ايقاف الاستخدام لعدم وجود طلبيات"
+  },
+  {
+    "code": "RMO100010",
+    "company": "OPCO",
+    "grade": "A01",
+    "sourceRow": 325,
+    "reason": "تم ايقاف الاستخدام لعدم وجود طلبيات"
+  },
+  {
+    "code": "RMO100010",
+    "company": "Birch chemical",
+    "grade": "Masterox",
+    "sourceRow": 326,
+    "reason": "تم ايقاف الاستخدام لعدم وجود طلبيات"
+  },
+  {
+    "code": "RMO100010",
+    "company": "Obeco",
+    "grade": "MS-9",
+    "sourceRow": 327,
+    "reason": "تم ايقاف الاستخدام لعدم وجود طلبيات"
+  },
+  {
+    "code": "RMO100009",
+    "company": "CYCJET",
+    "grade": "Laser Add",
+    "sourceRow": 328,
+    "reason": "تم ايقاف الاستخدام بتاريخ 26-4-2026 لعدم التوريد من المورد لفتره تجازوت خمس سنوات"
+  },
+  {
+    "code": "RMO100017",
+    "company": "Clariant (Avient)",
+    "grade": "PPA0050654",
+    "sourceRow": 331,
+    "reason": "تم ايقاف الاستخدام"
+  },
+  {
+    "code": "RMO100016",
+    "company": "Clariant (Avient)",
+    "grade": "CV00132016",
+    "sourceRow": 332,
+    "reason": "تم ايقاف الاستخدام"
+  },
+  {
+    "code": "RCO100028",
+    "company": "Voxco",
+    "grade": "VO-2155",
+    "sourceRow": 343,
+    "reason": "تم إيقاف الاستخدام وفق قائمة الخامات 2026"
+  },
+  {
+    "code": "RTP100001",
+    "company": "Ravago",
+    "grade": "SO-141-50A-T2900",
+    "sourceRow": 385,
+    "reason": "تم ايقاف اسخدامه مؤقتا"
+  }
+]

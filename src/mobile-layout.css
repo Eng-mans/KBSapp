@@ -1,0 +1,23 @@
+/* The initial dashboard must size from its viewport, never its grid's contents. */
+html,body,#root{width:100%;min-width:0;max-width:100%}
+html,body{overflow-x:clip}
+.app{width:100%;max-width:100%;min-width:0}
+.main,.content,.heroText{min-width:0;max-width:100%}
+.content>*{min-width:0;max-width:100%;box-sizing:border-box}
+.dashboardWorkspace{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+.dashboardWorkspace>*{min-width:0;max-width:100%}
+.homeChartGrid{min-width:0}
+.homeSectionPortals,.dashboardSectionHeading{min-width:0}
+.kbsPortalGrid{min-width:0}
+.kbsSectionOrb{width:min(var(--portal-size),100%);height:auto;aspect-ratio:1}
+.heroText{overflow-wrap:anywhere}
+@media(max-width:900px){.main{flex:1 1 100%;width:100%;min-width:0}}
+@media(max-width:700px){
+ .homeChartGrid{grid-template-columns:minmax(0,1fr)}
+ .kbsPortalGrid{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}
+ .automaticMediaNotice{min-width:0;flex-wrap:wrap}
+ .automaticMediaNotice>span{min-width:0;overflow-wrap:anywhere}
+ .homeSectionPortals{min-width:0;max-width:100%;box-sizing:border-box}
+ .homeSectionPortals .dashboardSectionHeading>*{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:370px){.kbsPortalGrid{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr))}}
