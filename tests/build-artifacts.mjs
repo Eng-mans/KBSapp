@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import path from 'node:path';
+const files=root=>readdirSync(root,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(root,e.name)):[path.join(root,e.name)]);
+const list=files('dist/client'),catalog=JSON.parse(readFileSync('server/qcp-catalog.json','utf8'));
+assert(!list.some(p=>['qcp-catalog.json','qcp-example.json','runtime-token.js','wrangler.json','wrangler.example.json'].includes(path.basename(p))));
+const bundles=list.filter(p=>/\.(js|mjs|json)$/.test(p)).map(p=>readFileSync(p,'utf8'));
+for(const entry of catalog.entries)assert(!bundles.some(b=>b.includes(entry.data)),'Private QCP original in client');
+const workers=files('dist/client/assets').filter(p=>/pdf\.worker-.*\.mjs$/.test(p));assert(workers.length);
+for(const p of workers)assert(readFileSync('dist/client/offline-sw.js','utf8').includes('/assets/'+path.basename(p)));
+assert(existsSync('dist/server/index.js'));assert(existsSync('dist/server/runtime-token.js'));assert(!existsSync('dist/.openai'));
+assert(!files('dist/server').some(p=>path.basename(p).startsWith('wrangler')));
+console.log('PASS Node deploy boundaries: private QCP/token modules excluded from public client, PDF offline worker included, no Sites metadata or Worker deployment config.');

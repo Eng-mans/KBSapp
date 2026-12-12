@@ -1,0 +1,12 @@
+{
+  "packageAndVersion": "package: name='com.kbs.industrial.standalone' versionCode='7' versionName='2.6.5' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "sha256": "498bfe86ceb3dfa6613f0976b7eede037d02091f9b244d9230f95b502a68fc39",
+  "bytes": 5333153,
+  "existingSigningCertificate": true,
+  "gatewayEndpointIncluded": true,
+  "screenshotsAllowedByCode": true,
+  "localTests": 70,
+  "deviceTested": false,
+  "visualReviewCompleted": false,
+  "liveBackendChanged": false
+}

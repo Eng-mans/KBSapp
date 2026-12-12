@@ -1,0 +1,428 @@
+{
+  "createdAt": "2026-11-28T13:29:08.287Z",
+  "scope": "Local mock/static tests; no production access, emulator or device coverage",
+  "passed": 70,
+  "total": 70,
+  "results": [
+    {
+      "test": "access-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Access tests passed: shared workspace, scoped viewer, provisioned identity, absent/inactive users, admin promotion/revocation, admin account management and revocation.\n"
+    },
+    {
+      "test": "android-release.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS Android releases: fixed canonical native service, same-origin browser requests, exact package/build/hash validation and safe download filename.\n"
+    },
+    {
+      "test": "app-refresh.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS shell refresh: waits for activated worker, preserves current URL/state and offline data, fails without reload when disconnected/install fails, network-only HTML/version/worker and immutable assets retained.\n"
+    },
+    {
+      "test": "automatic-media.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS automatic media: permissions, owner connection, folder paths, encrypted secrets, resumable chunks, no duplicate file, checksum failure, private range streaming and revoked membership.\n"
+    },
+    {
+      "test": "automatic-sync-scope.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS automatic sync scope: permitted collections only, no R&D prefetch for quality viewers, independent file/record/operating synchronization, changed attachments download automatically, deduplication, expiry/offline/account-switch gates and cleanup.\n"
+    },
+    {
+      "test": "automatic-sync.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS automatic sync: startup/reconnect/native validated network/verified access/focus/foreground/timer, serialized requests, automatic transient retry, no work offline or after session ends, and manual sync hidden.\n"
+    },
+    {
+      "test": "cleanup-model.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS cleanup selection: only exact archived groups, all parts required, changed/new/partial groups protected, recursive active/history references retained, inline photos counted but never candidates, stable key ordering.\n"
+    },
+    {
+      "test": "data-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "51 recipes, 25 PDF pages, source differences, batch totals, ambiguous quantities, references, images, photo preservation and section access: passed.\n"
+    },
+    {
+      "test": "email-password-only.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS native sign-in requires email and password, old login=pin cannot restore PIN UI, PIN provisioning removed, and cached/shared PIN memberships cannot open workspace.\n"
+    },
+    {
+      "test": "experiment-draft.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS experiment draft: batched changes retain both phases/stages/notes, reopening round-trip, explicit stage disable retains data and unrelated operating edits remain intact.\n"
+    },
+    {
+      "test": "experiment-overview.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS compact experiment overview: exclusive outcomes, correct denominators/types, empty and 100% charts, no monthly panel, overflow types expandable and record selection preserved.\nPASS material-type donut: all segments, complete single-type ring, expandable legend and no bar chart.\n"
+    },
+    {
+      "test": "experiment-save-ui.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS experiment component: same-render before/during/notes survive save and reopen; export saves and confirms first; failed confirmation preserves editor and blocks export.\n"
+    },
+    {
+      "test": "experiment-save.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS save acknowledgment: queued commit precedes server verification, mismatch/error keeps draft, offline receipt, both phases/zero/notes and account changes.\n"
+    },
+    {
+      "test": "finalization-client.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS finalization client: owner-only, waits for sync, bounded automatic continuation, no repeating completed job, persisted completion, no Drive controls or former routes.\nkbs-finalization-client { code: 'cleanup-quota' }\nkbs-finalization-client { code: 'cleanup-conflict' }\n"
+    },
+    {
+      "test": "finalization-model.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS finalization model: verified ID-only URL repair, recoverable historical archival, current/manual/unrelated references protected, year checks, no source mutation, repeat no-op.\n"
+    },
+    {
+      "test": "finalization-server.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "kbs-finalization-complete {\n  completed: true,\n  job: 'retire-drive-tools-2026-11-04-v1',\n  completedAt: '2026-11-28T13:28:32.531Z',\n  verifiedReports: 2,\n  updatedLinks: 1,\n  archivedHistories: 1,\n  deletedParts: 2,\n  deletedFiles: 2,\n  bytes: 156,\n  protectedFiles: 1,\n  changedFiles: 0,\n  inlinePhotos: 1,\n  inlineBytes: 27,\n  records: 4\n}\nkbs-finalization-complete {\n  completed: true,\n  job: 'retire-drive-tools-2026-11-04-v1',\n  completedAt: '2026-11-28T13:28:32.563Z',\n  verifiedReports: 2,\n  updatedLinks: 0,\n  archivedHistories: 0,\n  deletedParts: 0,\n  deletedFiles: 0,\n  bytes: 0,\n  protectedFiles: 1,\n  changedFiles: 0,\n  inlinePhotos: 1,\n  inlineBytes: 27,\n  records: 4\n}\nkbs-finalization-complete {\n  completed: true,\n  job: 'retire-drive-tools-2026-11-04-v1',\n  completedAt: '2026-11-28T13:28:32.657Z',\n  verifiedReports: 2,\n  updatedLinks: 1,\n  archivedHistories: 1,\n  deletedParts: 2,\n  deletedFiles: 2,\n  bytes: 156,\n  protectedFiles: 1,\n  changedFiles: 0,\n  inlinePhotos: 1,\n  inlineBytes: 27,\n  records: 4504\n}\nkbs-finalization-complete {\n  completed: true,\n  job: 'retire-drive-tools-2026-11-04-v1',\n  completedAt: '2026-11-28T13:28:32.664Z',\n  verifiedReports: 148,\n  updatedLinks: 1,\n  archivedHistories: 1,\n  deletedParts: 2,\n  deletedFiles: 2,\n  bytes: 156,\n  protectedFiles: 1,\n  changedFiles: 0,\n  inlinePhotos: 1,\n  inlineBytes: 27,\n  records: 4\n}\nPASS finalization server: owner/origin/job binding, every report + recovery archive verified before mutation, bounded verification, single atomic URL/history/state/delete commit, preserved active photos/business/new files, concurrent inserts/updates abort all, journal retry and credential retirement, 4500-record scan. Mock services only; no live writes.\nkbs-maintenance-firebase-error {\n  stage: 'products',\n  httpStatus: 403,\n  serviceCode: 'UNKNOWN',\n  quota: false\n}\nkbs-maintenance-firebase-error {\n  stage: 'commit',\n  httpStatus: 409,\n  serviceCode: 'UNKNOWN',\n  quota: false\n}\nkbs-maintenance-firebase-error {\n  stage: 'commit',\n  httpStatus: 412,\n  serviceCode: 'UNKNOWN',\n  quota: false\n}\nkbs-maintenance-firebase-error {\n  stage: 'commit',\n  httpStatus: 412,\n  serviceCode: 'UNKNOWN',\n  quota: false\n}\n"
+    },
+    {
+      "test": "formula-product-update.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS baseline editable without grade, archive, experiment approval gate, product import retains media, existing order replacement selection\n"
+    },
+    {
+      "test": "google-login-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Google button checks passed: actual click invokes Firebase and displays domain/provider/popup failures inline.\n"
+    },
+    {
+      "test": "granular-access.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Granular rights passed: mixed edit/view, independent quality tabs, parent derivation, legacy migration, administrator scope, inactive/revoked denial.\n"
+    },
+    {
+      "test": "labor-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Worker codes, shared memberships, separate workforce roles, approved-only totals, invalid dates and transition checks passed.\n"
+    },
+    {
+      "test": "labor-department-alias.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Single kneader tab, both historical names grouped, existing storage keys and scoped permissions preserved, repeat worker import has no duplicate department passed.\n"
+    },
+    {
+      "test": "labor-transactions.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS current labor hook: worker/actor snapshot, revision conflict, paired ticket/history queue changes, review/approval/cancellation and closed-ticket immutability. Queue persistence/Firestore atomicity require separate integration tests.\n"
+    },
+    {
+      "test": "legacy-direct-read.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS historical directMedia/directPhotos compatibility: existing IDs resolve through authenticated gateway, no Sites request, byte/hash checks, cached offline reopen, account/owner binding and corrupt-index refusal.\n"
+    },
+    {
+      "test": "legacy-jobs-disabled.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS default owner login, reconnect hooks and QCP read cannot trigger legacy writes; server rejects seed/cleanup before storage access; legacy behavior requires explicit opt-in.\nkbs-finalization-failed {\n  code: 'legacy-job-disabled',\n  stage: undefined,\n  httpStatus: undefined,\n  serviceCode: undefined\n}\nkbs-finalization-failed {\n  code: 'legacy-job-disabled',\n  stage: undefined,\n  httpStatus: undefined,\n  serviceCode: undefined\n}\nkbs-finalization-failed {\n  code: 'legacy-job-disabled',\n  stage: undefined,\n  httpStatus: undefined,\n  serviceCode: undefined\n}\nkbs-finalization-failed {\n  code: 'legacy-job-disabled',\n  stage: undefined,\n  httpStatus: undefined,\n  serviceCode: undefined\n}\n"
+    },
+    {
+      "test": "legacy-qcp-read.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS historical directQcp read and offline cache, unchanged plan no-op, newer save preserves revision/history and original source record without migration or Sites dependency.\n"
+    },
+    {
+      "test": "login-gate-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Actual login component checks passed: signed-out, loading, unauthorized, and authorized account states.\nPASS native expired lease screen hides protected UI and preserves the pending-work notice\n"
+    },
+    {
+      "test": "maintenance-errors.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS maintenance errors: quota vs conflict vs permission, safe stage/status diagnostics, bounded delay, Pacific daily reset across DST.\nkbs-maintenance-firebase-error {\n  stage: 'products',\n  httpStatus: 429,\n  serviceCode: 'RESOURCE_EXHAUSTED',\n  quota: true\n}\nkbs-maintenance-firebase-error {\n  stage: 'materials',\n  httpStatus: 429,\n  serviceCode: 'RESOURCE_EXHAUSTED',\n  quota: true\n}\nkbs-maintenance-firebase-error {\n  stage: 'materials',\n  httpStatus: 429,\n  serviceCode: 'RESOURCE_EXHAUSTED',\n  quota: false\n}\nkbs-maintenance-firebase-error {\n  stage: 'commit',\n  httpStatus: 409,\n  serviceCode: 'ABORTED',\n  quota: false\n}\nkbs-maintenance-firebase-error {\n  stage: 'sourceFiles',\n  httpStatus: 403,\n  serviceCode: 'PERMISSION_DENIED',\n  quota: false\n}\n"
+    },
+    {
+      "test": "maintenance-vault.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS maintenance vault: existing encrypted data compatibility, authenticated context, wrong key/tamper rejection, exact owner and origin, no OAuth/connect/upload endpoint.\n"
+    },
+    {
+      "test": "media-client.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS media client: durable offline file, duplicate prevention, local reopen, account isolation, reconnect chunks, backoff, preserved failure and upload before record sync.\n"
+    },
+    {
+      "test": "member-delete-flow.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Account delete: explicit in-app confirmation, cancel without writes, server/offline/revision errors retain dialog; success revokes membership and closes after commit.\n"
+    },
+    {
+      "test": "molecule-lifecycle.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS 3D scene lifecycle: finite geometry and transforms, capped pixel density, pause when hidden/offscreen, single frame for reduced motion, context-loss fallback and GPU resource cleanup.\n"
+    },
+    {
+      "test": "native-back.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS prepared native back uses current nested history before modal close\n"
+    },
+    {
+      "test": "native-export.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS native export: exact reconstructed PDF bytes, name, ordered chunks and acknowledgments\n"
+    },
+    {
+      "test": "native-file-permissions.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS cached file permissions: denied section cannot read blob or expose Drive URL; historical photo checks permissions before cache; revoked/expired lease remains blocked.\n"
+    },
+    {
+      "test": "native-gateway.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS native gateway: no endpoint leakage, HTTPS origin only, Firebase bearer, no cookies/redirects, exact binary chunks, lease before/after network, account race and permission errors.\n"
+    },
+    {
+      "test": "native-lease-guard.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS fail-closed native mutation guard: missing bridge, expired receipt, different account, native exception, valid account; web remains unchanged\n"
+    },
+    {
+      "test": "native-lease-runtime.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS native bridge result propagation, UID/token targeting, denied result, and native error rejection\n"
+    },
+    {
+      "test": "native-media-direct.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS native gateway upload: pending preview cannot skip upload, resumable creation, exact binary chunk, verified completion before Firestore metadata and no file payload in Firebase.\n"
+    },
+    {
+      "test": "native-session-recheck.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS session recheck: offline expiry locks without dropping work; reconnect unchanged account renews; permission changes/deleted/disabled/invalid identity force sign-out; outages do not log out or extend; persisted reauth latch prevents silent renewal.\n"
+    },
+    {
+      "test": "navigation-groups.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "128 permission combinations preserve child restrictions, group visibility, initial routes and active parent.\n"
+    },
+    {
+      "test": "operating-changes.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS operating export differences: normalized equal/blank/zero, real changes only, raw PHR/kg, original snapshot, added/replaced/changed ingredients, note comparison and complete two-page layout.\n"
+    },
+    {
+      "test": "operating-drive-client.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS operating Drive client: exact exported PDF bytes, durable offline exports, actor isolation, retry backoff, ordered updates and persisted latest-copy status.\n"
+    },
+    {
+      "test": "operating-drive-server.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS operating Drive server: stable ID, first promotion, verified replacement, failed update retains original, idempotent cleanup, older export cannot overwrite newer, private permission checks and revisioned previews.\n"
+    },
+    {
+      "test": "operating-pdf.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS real PDF generation: two populated approved pages, preserved continuation weights/mold rows, unscaled amounts despite multiplier, changed cells/notes, overflow retains every ingredient and no record mutation. QA PDFs: /tmp/kbs-operating-qa\n"
+    },
+    {
+      "test": "photo-consent.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS photo consent: registered callback reuse, drive.file-only short token, no secrets or new API keys, random state + exact popup + origin binding, forged messages ignored, cancel/denial, fragment cleared, no browser token storage.\n"
+    },
+    {
+      "test": "photo-drive-descriptor.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS photo metadata has no image body, original verified on Drive, byte-exact private delivery and corrupt download rejection; mocked Drive only.\n"
+    },
+    {
+      "test": "photo-migration.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "kbs-photo-migration-complete {\n  completed: true,\n  total: 2,\n  transferred: 2,\n  inlineBytesRemoved: 93,\n  remainingInlinePhotos: 0\n}\nPASS photo migration: exact owner/origin/Google-account binding; bounded one-photo flow; private Drive+download SHA+delivery readback before atomic src replacement; current fields and concurrent edits preserved; immutable target list; corruption/shared-folder/commit failures retain original; lost journal retries without duplicate upload; existing Android-compatible photo-scoped delivery; no tokens persisted, no public sharing or list endpoint. Mock services only.\nkbs-maintenance-firebase-error {\n  stage: 'photo-migration',\n  httpStatus: 409,\n  serviceCode: 'ABORTED',\n  quota: false\n}\n"
+    },
+    {
+      "test": "photo-transfer-ui.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS photo transfer UI: no transfer or popup before owner click+consent, immutable manifest loop, owner/web only, consent denial preserves originals, hidden after completion, no tokens in browser storage.\n"
+    },
+    {
+      "test": "product-batches-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "13 confirmed import batches complete 3841 records; repeat import and revision conflict checks passed.\n"
+    },
+    {
+      "test": "product-bulk-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "One-action import completes 3841; interrupted import resumes, reordered fields are unchanged, exact repeats perform zero writes, cancellation preserves records.\n"
+    },
+    {
+      "test": "production-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Production grouping: normalized sizes/machines, separate families/plants/stages, actual operating machine only, pending excluded, minimum denominator and read-only initialization passed.\n"
+    },
+    {
+      "test": "products-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Product parsing, duplicate merging, repeat import and preserved links passed.\n"
+    },
+    {
+      "test": "qcp-catalog-client.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS owner-only foreground installation, exact remaining-file resume, offline/online recovery, busy backoff and no repeat after completion.\n"
+    },
+    {
+      "test": "qcp-catalog.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS 109 byte-exact original files, 116 unique target codes, 9 quarantined code conflicts, last worksheet only, full parsed-plan equality and duplicate suppression.\nPASS original control-only layout keeps bounds under control, preserves units/tolerance, and ignores empty placeholder rows.\n"
+    },
+    {
+      "test": "qcp-client.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS QCP client: read-only offline cache, user/workspace isolation, authorization errors never show cached fallback, unchanged import skips Drive upload, source precedes commit and offline writes are blocked.\n"
+    },
+    {
+      "test": "qcp-import.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS real QCP workbook: latest 14 checks only, exact codes/limits, merged context, symbols, zero/N-A, formatting no-op and one changed limit.\nPASS latest-only selection, literal last-sheet order, legacy comparison and invalid-last rejection.\n"
+    },
+    {
+      "test": "qcp-server.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS QCP server: protected read, private attached sample, once-only Drive original, shared code records, no-op stability, real revised workbook verification, whole-import conflict preflight, failed-source retention, history/idempotence and owner/role isolation.\n"
+    },
+    {
+      "test": "qcp-view.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS QCP rendered view: latest sheet only, canceled sheet unavailable even in legacy records, exact limit values, symbols and procedures.\nPASS QCP collapsed test disclosures, correct label/value pair ownership, centered columns and original-file direct link only.\nPASS control-only original renders only its actual bounds with original values.\n"
+    },
+    {
+      "test": "quality-formula-model.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Grouped formulas passed: Fitting/PVC only, full line coverage, separate resin/carbonate, tin+soya total, DOP stays in additives, zero absent carbonate, multipliers and immutable R&D source.\nDynamic groups passed: arbitrary bags, explicit individual rows, source-based PHR validation, reorder, duplicate/unsafe IDs, complete coverage and conserved totals.\nAll factories/categories, draft preparation with incomplete quantities, PHR units and source-total conservation passed.\nShared group names: cross-formula aggregation, deduplication, reusing local IDs and independent per-formula mappings passed.\n"
+    },
+    {
+      "test": "quality-formula-resume.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS Quality formulations resume: offline launch shows unavailable counts, reconnect restores all three factories, native focus refreshes and listeners clean up.\n"
+    },
+    {
+      "test": "quality-formula-server.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Quality formula server passed: independent access, no raw source in catalog/detail, admin-only preview/save, dedicated config writes, factor, scope and stale structure guards.\n"
+    },
+    {
+      "test": "quality-lookup-server.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Server flow: origin, active membership, explicit permission, absent credentials fail closed, no-store DTO, live exclusion refresh, assisted result, revocation and source errors passed.\n"
+    },
+    {
+      "test": "quality-lookup.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Quality lookup: exact-only, conservative normalization, one-edit thresholds, ambiguous suppression, factory/category/company filters, aliases, DTO secrecy and rate boundaries passed.\nPartial grade hints passed: two characters, bounded basic choices, explicit selection and safe identifiers.\n"
+    },
+    {
+      "test": "record-interactions.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS nested device-back, tab then record then list, no remount, multi-panel cleanup, busy guard, section navigation and two-activation read-only rows with independent actions.\n"
+    },
+    {
+      "test": "search-videos.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Search/video checks passed: Arabic digits, exact grade ranking, record routing, report arrays, safe URLs, providers and independent video rights.\n"
+    },
+    {
+      "test": "standalone-safety.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS standalone safety boundaries: no automatic legacy migration or baseline approvals, native encrypted auth, memory-only Firestore, origin/frame checks, account-bound storage, screenshots allowed by owner request, SSL refusal and backups disabled.\n"
+    },
+    {
+      "test": "sync-quota.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS expired authorization blocks new edits and sync while retaining prior work; renewal resumes sync\nPASS quota recovery: durable ordered edits retained, five-minute persisted backoff, legacy quota recovery, later commit, permission errors remain blocked, local disk quota never reports saved.\n"
+    },
+    {
+      "test": "transferred-photos.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS transferred photos: verified bytes, offline device cache by user, cache corruption recovery, wrong account isolation, no cache on changed session or bad response, complete-backup hydration with Drive reference retained.\n"
+    },
+    {
+      "test": "ui-navigation-checks.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "Default 30, 50/100/all boundaries, empty/filter clamping, body-portaled modals, nested scroll locking and production re-entry reset passed.\n"
+    },
+    {
+      "test": "viewport-start.cjs",
+      "passed": true,
+      "status": 0,
+      "output": "PASS viewport startup: immediate two-axis origin, BFCache recovery, no late load/resize reset and clean history/listener restoration.\n"
+    }
+  ]
+}

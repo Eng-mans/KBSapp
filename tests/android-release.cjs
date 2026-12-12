@@ -1,0 +1,9 @@
+const fs=require('fs'),vm=require('vm'),ts=require('typescript'),assert=require('node:assert/strict');
+let hostname='appassets.androidplatform.net',calls=[];
+const record={version:'2.5.1',versionCode:10,filename:'KBS-Android-Current-v2.5.1.apk',sha256:'a'.repeat(64),webBuild:'b'.repeat(20),packageId:'com.kbs.industrial.current',independentInstall:true};
+const out={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/android-release.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,{exports:out,require:n=>({serviceOrigin:'https://kbs-test.example',referenceOrigins:['https://kbs-test.example','https://kbs-industrial-workspace.ji4mans13.chatgpt.site','https://kbs-industrial-workspace.glossyduck1.chatgpt.site'],migratedPhotoURL:s=>s}),location:{get hostname(){return hostname}},AbortSignal,fetch:async(url)=>{calls.push(url);return Response.json(record)}});
+(async()=>{assert(out.androidRelease(record));for(const bad of [null,{}, {...record,filename:'../../evil.apk'},{...record,packageId:'com.kbs.industrial'},{...record,sha256:'x'},{...record,independentInstall:false}])assert.equal(out.androidRelease(bad),null);
+ await out.readAndroidRelease(new AbortController().signal);assert.equal(calls.pop(),'https://kbs-test.example/api/releases/android');hostname='kbs-industrial-workspace.ji4mans13.chatgpt.site';await out.readAndroidRelease(new AbortController().signal);assert.equal(calls.pop(),'/api/releases/android');
+ assert.equal(out.androidDownload(record),'https://kbs-test.example/downloads/'+record.filename);
+ console.log('PASS Android releases: fixed canonical native service, same-origin browser requests, exact package/build/hash validation and safe download filename.');
+})().catch(e=>{console.error(e);process.exitCode=1});

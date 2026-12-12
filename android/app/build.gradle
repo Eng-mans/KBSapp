@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.kbs.industrial'
+    compileSdk 36
+    defaultConfig {
+        applicationId System.getenv('KBS_ANDROID_APPLICATION_ID') ?: 'com.kbs.industrial.standalone'
+        minSdk 23
+        targetSdk 35
+        versionCode 7
+        versionName '2.6.5'
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KBS_KEYSTORE') ?: 'missing-keystore')
+            storePassword System.getenv('KBS_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KBS_KEY_ALIAS') ?: 'kbs-current-release'
+            keyPassword System.getenv('KBS_KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes { release { if (System.getenv('KBS_KEYSTORE')) { signingConfig signingConfigs.release }; minifyEnabled false } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1'; implementation 'com.google.android.gms:play-services-auth:22.0.0' }

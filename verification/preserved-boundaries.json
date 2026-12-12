@@ -1,0 +1,18 @@
+{
+  "unchanged": [
+    "src/native-media.ts",
+    "src/native-gateway.ts",
+    "src/native-offline-lease.ts",
+    "src/useNativeOfflineLease.ts",
+    "src/useAutomaticSync.ts",
+    "src/offline-store.ts",
+    "src/firebase.ts",
+    "firestore.rules",
+    "android/app/src/main/java/com/kbs/industrial/SecureStore.java",
+    "android/app/src/main/java/com/kbs/industrial/OfflineLease.java",
+    "android/app/src/main/java/com/kbs/industrial/FirebaseLeaseVerifier.java"
+  ],
+  "workerIdenticalToWorkingV4": true,
+  "productionDataModified": false,
+  "liveRulesModified": false
+}
