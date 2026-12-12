@@ -1,0 +1,11 @@
+import * as XLSX from 'xlsx';
+import type {Product} from './products-model';
+export function readProducts(bytes:ArrayBuffer){
+ const book=XLSX.read(bytes,{type:'array'});let sheet:XLSX.WorkSheet|undefined,header=-1,rows:unknown[][]=[];
+ for(const name of book.SheetNames){const candidate=XLSX.utils.sheet_to_json<unknown[]>(book.Sheets[name],{header:1,defval:null,raw:true});const i=candidate.findIndex(r=>r.includes('Item Code')&&r.includes('Item Weight'));if(i>=0){sheet=book.Sheets[name];rows=candidate;header=i;break}}
+ if(!sheet)throw new Error('لم أجد أعمدة Item Code وItem Name وItem Weight.');
+ const h=rows[header].map(v=>String(v??'')),col=(key:string)=>h.indexOf(key);for(const k of ['Item Parent Category','Item Child Category','Item Code','Item Name','Primary Unit of Measure','Item Weight'])if(col(k)<0)throw new Error('عمود مفقود: '+k);
+ const map=new Map<string,Product>(),conflicts:string[]=[];let sourceCount=0;
+ for(let i=header+1;i<rows.length;i++){const r=rows[i],text=(key:string)=>String(r[col(key)]??'').trim(),code=text('Item Code').toUpperCase();if(!code)continue;const name=text('Item Name');if(!name)throw new Error('اسم المنتج مفقود في الصف '+(i+1));if(code.includes('/'))throw new Error('كود غير صالح في الصف '+(i+1));const raw=r[col('Item Weight')];const weight=raw===null||raw===undefined||raw===''?null:Number(raw);if(weight!==null&&(!Number.isFinite(weight)||weight<0))throw new Error('وزن غير صالح في الصف '+(i+1));sourceCount++;const category=text('Item Child Category');const p:Product={id:'product-'+code,code,name,parentCategory:text('Item Parent Category'),categories:category?[category]:[],categoryOverride:'',measureUnit:text('Primary Unit of Measure'),standardWeight:weight,weightUnit:'unknown',size:'',formulaId:'',notes:'',sourceRows:[i+1]};const prior=map.get(code);if(prior){if(prior.name!==name||prior.standardWeight!==weight||prior.measureUnit!==p.measureUnit){conflicts.push(code);continue}prior.categories=[...new Set([...prior.categories,...p.categories])];prior.sourceRows.push(i+1);}else map.set(code,p);}
+ if(!map.size)throw new Error('لا توجد منتجات في الملف.');return {rows:[...map.values()],sourceCount,merged:sourceCount-map.size,conflicts:[...new Set(conflicts)]};
+}
